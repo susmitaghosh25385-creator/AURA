@@ -36,6 +36,7 @@ import {
   type VisionTaskMode,
 } from "@shared/types";
 import { useAura } from "../context/AuraContext";
+import { apiUrl } from "../lib/api";
 
 interface LoadedImage {
   dataUrl: string;
@@ -487,7 +488,7 @@ export function VisionWorkspace({
     };
 
     try {
-      const response = await fetch("/api/snapshot/analyze", {
+      const response = await fetch(apiUrl("/api/snapshot/analyze"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(requestBody),

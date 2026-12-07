@@ -16,6 +16,7 @@ import {
   LiveMicrophoneCapture,
   LivePcmPlayer,
 } from "./liveAudio";
+import { apiUrl } from "./api";
 
 export type LiveSessionState =
   | "idle"
@@ -61,7 +62,7 @@ async function defaultFetchToken(
   language: AuraLanguage,
   signal: AbortSignal
 ): Promise<LiveTokenResponse> {
-  const response = await fetch("/api/live/token", {
+  const response = await fetch(apiUrl("/api/live/token"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ language }),

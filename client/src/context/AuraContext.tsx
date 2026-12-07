@@ -17,6 +17,7 @@ import {
   type HealthCheckResponse,
   type SnapshotSpeakResponse,
 } from "@shared/types";
+import { apiUrl } from "../lib/api";
 
 const DEFAULT_SETTINGS: AccessibilitySettings = {
   language: "en",
@@ -232,7 +233,7 @@ export function AuraProvider({ children }: { children: ReactNode }) {
 
       setIsSynthesizingSpeech(true);
       try {
-        const response = await fetch("/api/snapshot/speak", {
+        const response = await fetch(apiUrl("/api/snapshot/speak"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -417,7 +418,7 @@ export function AuraProvider({ children }: { children: ReactNode }) {
 
   const refreshBackendHealth = useCallback(async () => {
     try {
-      const response = await fetch("/api/health");
+      const response = await fetch(apiUrl("/api/health"));
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
