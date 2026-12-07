@@ -1,0 +1,5 @@
+{
+  "name": "aura-shared",
+  "private": true,
+  "type": "module"
+}
